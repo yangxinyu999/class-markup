@@ -134,6 +134,8 @@ img {
     align-items: center;
     gap: rem(20);
 
+
+
     &__content {
         display: grid;
         gap: rem(25);
@@ -267,6 +269,10 @@ img {
             grid-template-columns: 1fr 1fr;
             gap: rem(60) rem(50);
 
+        }
+
+        .about__item__inner {
+            container-type: inline-size;
         }
     }
 
