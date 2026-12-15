@@ -428,6 +428,12 @@ code {
   position: relative;
   z-index: 2;
 }
+@media (width >= 700px) {
+  .protrude__visual {
+    margin-top: -8.75rem;
+    margin-bottom: -8.75rem;
+  }
+}
 .protrude__visual img {
   width: 100%;
 }
@@ -454,7 +460,12 @@ code {
   padding: 2rem;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
-  margin-top: 1rem;
+  margin: -4.25rem auto 0;
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  border-radius: 0.625rem;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
 }
 .overlap-card h3 {
   color: #0f172a;
@@ -465,6 +476,7 @@ code {
 
 .half-bg {
   padding: 4.5rem 0;
+  background: linear-gradient(to bottom, #6c9ddd 0%, #ffffff 100%);
 }
 .half-bg__inner {
   max-width: 1200px;
@@ -484,6 +496,7 @@ code {
 .floating {
   padding: 4.5rem 0;
   background-color: #f8fafc;
+  background: linear-gradient(to bottom, #95d5ee, #fff);
 }
 .floating__inner {
   max-width: 1200px;
@@ -523,6 +536,14 @@ code {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  border: 2px solid #0f172a;
+}
+@media (width >= 700px) {
+  .floating__stage {
+    display: block;
+    position: relative;
+    aspect-ratio: 673/320;
+  }
 }
 .floating__card {
   background-color: #ffffff;
@@ -531,6 +552,30 @@ code {
 }
 .floating__card img {
   width: 100%;
+}
+@media (width >= 700px) {
+  .floating__card {
+    position: absolute;
+    width: 44%;
+  }
+  .floating__card:nth-child(1) {
+    top: 6%;
+    left: 2%;
+    width: 50%;
+  }
+  .floating__card:nth-child(2) {
+    top: 6%;
+    right: 4%;
+    width: 30%;
+  }
+  .floating__card:nth-child(3) {
+    bottom: 10%;
+    left: 5%;
+  }
+  .floating__card:nth-child(4) {
+    bottom: 3%;
+    right: 2%;
+  }
 }
 
 .clip-sec {

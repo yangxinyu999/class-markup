@@ -529,6 +529,10 @@ code {
     z-index: 2;
 
     // TODO [4-2]: PC時のみ margin-top: rem(-140); margin-bottom: rem(-140); を追加しよう！
+    @include mq() {
+      margin-top: rem(-140);
+      margin-bottom: rem(-140);
+    }
 
     img {
       width: 100%;
@@ -560,7 +564,13 @@ code {
   padding: rem(32);
   background-color: $color-white;
   border: 1px solid $color-border;
-  margin-top: rem(16);
+  margin: rem(-68) auto 0;
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  border-radius: rem(10);
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+
 
   // TODO [4-3]: position: relative; z-index: 2; width: 90%; margin: rem(-48) auto 0; で写真に食い込ませよう！
 
@@ -578,6 +588,10 @@ code {
 .half-bg {
   padding: rem(72) 0;
   // TODO [4-4]: background: linear-gradient(to bottom, #e2e8f0 0%, #e2e8f0 50%, $color-white 50%, $color-white 100%); を設定しよう！
+  background: linear-gradient(to bottom,
+      #6c9ddd 0%,
+
+      $color-white 100%);
 
   &__inner {
     @include inner();
@@ -599,6 +613,9 @@ code {
 .floating {
   padding: rem(72) 0;
   background-color: $color-bg-light;
+  background: linear-gradient(to bottom,
+      #95d5ee,
+      #fff);
 
   &__inner {
     @include inner();
@@ -636,8 +653,14 @@ code {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: rem(16);
+    border: 2px solid #0f172a;
 
     // TODO [4-5]: PC時のみ display: block; position: relative; aspect-ratio: 672 / 320; に切り替えよう！
+    @include mq() {
+      display: block;
+      position: relative;
+      aspect-ratio: 673/320;
+    }
   }
 
   &__card {
@@ -645,11 +668,42 @@ code {
     border: 1px solid $color-border;
     overflow: hidden;
 
+
+
     img {
       width: 100%;
     }
 
     // TODO [4-5]: PC時のみ position: absolute; width: 44%; にし、&:nth-child(1)〜(4) で座標を指定しよう！
+    @include mq() {
+      position: absolute;
+      width: 44%;
+
+
+      &:nth-child(1) {
+        top: 6%;
+        left: 2%;
+        width: 50%;
+      }
+
+      &:nth-child(2) {
+        top: 6%;
+        right: 4%;
+        width: 30%;
+      }
+
+      &:nth-child(3) {
+        bottom: 10%;
+        left: 5%;
+
+      }
+
+      &:nth-child(4) {
+        bottom: 3%;
+        right: 2%;
+      }
+
+    }
   }
 }
 
